@@ -218,7 +218,11 @@ public class ObjectArraySerializer
             serializeContents(value, g, ctxt);
             return;
         }
-        g.writeStartArray(value, len);
+        if ((len > 0) && _needToCheckFiltering(ctxt)) {
+            g.writeStartArray(value);
+        } else {
+            g.writeStartArray(value, len);
+        }
         serializeContents(value, g, ctxt);
         g.writeEndArray();
     }
